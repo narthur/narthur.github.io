@@ -1,6 +1,7 @@
 ---
 title: 'An Easier Way to Complete Job Forms'
 date: 2026-12-03T16:00:00.000Z
+band: { sketch: 'grain', seed: 43914 }
 ---
 
 As I've been looking for a job, one thing I've found painful is filling out the online forms to submit the application.
@@ -15,7 +16,7 @@ A few caveats:
 
 - I review the form before submitting for accuracy and completeness.
 - Claude can't upload files, so I upload the resume and cover letter PDFs.
-- I don't want [Claude putting words in my mouth](/writing/words-in-mouths) so I have Claude copy in my existing writing and edit as needed.
+- I don't want [Claude putting words in my mouth](/writing/words-in-mouths) so I have Claude copy in my existing writing and I edit it as needed.
 - I do all the signing, agreeing, accepting, etc.
 - Some forms try to trick AI agents into revealing that they are AI. Since this is a hybrid process, I have Claude leave all such inputs unfilled for me to handle.
 
