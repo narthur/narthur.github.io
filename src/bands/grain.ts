@@ -82,16 +82,15 @@ export const geometry: VectorSketch = ({ width: W, height: H, seed, accent }) =>
 	};
 
 	const lines: Point[][] = [];
-	const queue: Point[][] = [];
 	const lay = (line: Point[]) => {
 		if (line.length < 6) return;
 		line.forEach(add);
 		lines.push(line);
-		queue.push(line);
 	};
 	lay(trace(rnd() * W, H / 2));
-	while (queue.length) {
-		const line = queue.shift()!;
+	// The array iterator re-reads the length, so lines laid during the walk are visited too: `lines`
+	// is its own queue.
+	for (const line of lines) {
 		for (let i = 0; i < line.length; i += 3) {
 			const [x, y] = line[i];
 			const a = angle(x, y);
