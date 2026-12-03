@@ -4,6 +4,7 @@
 // renderer — which is to say every Band — with a module-not-found at the very end of `pnpm build`.
 import type { Sketch, VectorSketch } from './types.ts';
 import { geometry as digitised } from './digitised.ts';
+import { geometry as grain } from './grain.ts';
 import { geometry as harvest } from './harvest.ts';
 import { geometry as hopfield } from './hopfield.ts';
 import { geometry as rings } from './rings.ts';
@@ -33,6 +34,7 @@ export const sketches: Record<string, Sketch> = { kuramoto, trails };
 
 export const vectors: Record<string, VectorSketch> = {
 	digitised,
+	grain,
 	harvest,
 	hopfield,
 	rings,
