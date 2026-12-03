@@ -24,6 +24,26 @@ describe('grain', () => {
 			);
 	});
 
+	it('keeps every line inside the strip and apart from its neighbours', () => {
+		const [W, H] = [3440, 240];
+		const sep = 9;
+		const subpaths = draw(W, H, 43914)
+			.paths[0].d.split('M')
+			.filter(Boolean)
+			.map((s) => points('M' + s));
+		for (const pts of subpaths) for (const [, y] of pts) expect(y >= 0 && y <= H).toBe(true);
+		// Away from the seam, vertices of different lines never come closer than about half the
+		// spacing (simplification moves vertices, so not the full spacing). Without the stop at a
+		// neighbour, lines run into and along each other and this fails.
+		const mid = subpaths.map((pts) => pts.filter(([x]) => x > W / 4 && x < (3 * W) / 4));
+		let min = Infinity;
+		for (let a = 0; a < mid.length; a++)
+			for (let b = a + 1; b < mid.length; b++)
+				for (const [ax, ay] of mid[a])
+					for (const [bx, by] of mid[b]) min = Math.min(min, Math.hypot(ax - bx, ay - by));
+		expect(min).toBeGreaterThanOrEqual(sep * 0.5);
+	});
+
 	it('is a pure function of the seed', () => {
 		const g = (seed: number) => JSON.stringify(draw(3440, 240, seed));
 		expect(g(3)).toBe(g(3));

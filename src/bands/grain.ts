@@ -6,8 +6,8 @@ import { rng, simplify, toPathData, type Point } from './vector.ts';
 /**
  * Evenly spaced streamlines, for "An Easier Way to Complete Job Forms".
  *
- * Jobard and Lefer's algorithm (1997) has one job: fill a space completely with flow lines, each a
- * set distance from its neighbours. Nobody places the lines. It starts one, then keeps seeding a new
+ * Jobard and Lefer's algorithm (1997) has one job: fill a space completely with flow lines, none
+ * closer than a set distance to its neighbours. Nobody places the lines. It starts one, then keeps seeding a new
  * one wherever there is still room beside an existing one, until there is room nowhere. That is the
  * post's tedious fill handed off: everything that can be filled, filled, without being told where.
  *
@@ -37,9 +37,11 @@ export const geometry: VectorSketch = ({ width: W, height: H, seed, accent }) =>
 			0
 		);
 
-	// Spatial hash of every point laid so far, wrapping in x.
-	const cell = sep;
-	const cx = Math.round(W / cell);
+	// Spatial hash of every point laid so far, wrapping in x. Lines are traced in unwrapped x, so
+	// the cells must tile W exactly: with a cell of exactly `sep`, a point past the seam lands a
+	// column off and the 3x3 lookup in `near` can miss it.
+	const cx = Math.round(W / sep);
+	const cell = W / cx;
 	const grid = new Map<number, Point[]>();
 	const key = (x: number, y: number) =>
 		Math.floor(y / cell) * cx + (((Math.floor(x / cell) % cx) + cx) % cx);
