@@ -55,8 +55,8 @@ const description = describe(post.body, title, subtitle);
 		<a href="/writing">&larr; Writing</a>
 	</p>
 
-	{/* With a band the heading sits bottom-aligned inside its height, and the CSS at the foot of
-	    this file cuts a rectangle of page background out from behind `data-band-text`. Without one
+	{/* With a band the heading sits bottom-aligned inside its height, and the rule in `app.css` cuts a
+	    rectangle of page background out from behind `data-band-text`. Without one
 	    the wrapper is inert and the heading flows exactly as it always has. */}
 	<div class:list={['relative', band && 'flex min-h-[15rem] flex-col justify-end']}>
 		{/* Dev runs the Sketch live so the picker can drive it; the shipped page gets the asset
@@ -193,18 +193,3 @@ const description = describe(post.body, title, subtitle);
 		else a.replaceWith(frame, caption);
 	}
 </script>
-
-<style>
-	/* The heading sits in a hole cut out of the Band: a flat rectangle of page background, hard
-	   edged, so the field reads as stopping at a clean boundary rather than fading out behind the
-	   text. Pure CSS, so it tracks the real text box at any width — which a knock-out baked into a
-	   pre-rendered image could not. `z-10` on the heading puts it in its own stacking context, so
-	   `z-index: -1` here lands above the canvas (`z-0`) rather than behind the page. */
-	[data-band-text].z-10::before {
-		content: '';
-		position: absolute;
-		inset: -1.25rem -1.5rem -1.5rem;
-		z-index: -1;
-		background: theme('colors.bg');
-	}
-</style>
