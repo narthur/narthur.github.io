@@ -1,6 +1,7 @@
 ---
 title: 'Using AI to Engage with Opposing Viewpoints'
 date: 2026-12-10T16:00:00.000Z
+band: { sketch: 'interference', seed: 86935 }
 ---
 
 I have a particular challenge, a conflict between my personality and my values.
