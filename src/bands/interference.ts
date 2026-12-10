@@ -4,14 +4,15 @@ import type { VectorSketch } from './types.ts';
 import { chain, contour, rng, simplify, toPathData, type Field } from './vector.ts';
 
 /**
- * Two-source interference, for "Using AI to Engage with Opposing Viewpoints".
+ * Wave interference, for "Using AI to Engage with Opposing Viewpoints".
  *
- * Wave sources sit along the strip. Near any one source alone its rings are plain; where
- * the two overlap they make fringes, a structure neither source has on its own. The post's
+ * Wave sources sit along the strip. Near any one source alone its rings are plain; where two
+ * neighbours overlap they make fringes, a structure neither source has on its own. The post's
  * conversation works the same way: two voices, and something only the overlap produces.
  *
- * The zero crossings of the summed waves, traced at 0.5. Distances wrap to the nearest image, and
- * sin(kr) is continuous where the image switches, so the strip tiles.
+ * Draws the outline of each crest: where the weight-normalised sum of the waves reaches CREST.
+ * Distances wrap to the nearest image, and sin(kr) is continuous where the image switches, so the
+ * strip tiles.
  */
 export const PARAMS = {
 	SOURCES: 10,

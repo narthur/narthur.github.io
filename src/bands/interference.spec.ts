@@ -2,9 +2,32 @@ import { describe, expect, it } from 'vitest';
 import { geometry, waveField } from './interference';
 
 describe('interference', () => {
-	it('matches itself across the x seam, so the Band tiles', () => {
-		const f = waveField(3440, 240, 1);
-		for (const y of [0, 37, 120, 239]) expect(f(0, y)).toBeCloseTo(f(3440, y), 9);
+	const sizes = [
+		[1720, 120],
+		[3440, 240],
+		[6880, 480]
+	];
+
+	it('matches itself across the x seam at every height, so the Band tiles', () => {
+		for (const [w, h] of sizes) {
+			const f = waveField(w, h, 1);
+			for (const y of [0, 0.15, 0.5, 0.99]) expect(f(0, y * h)).toBeCloseTo(f(w, y * h), 9);
+		}
+	});
+
+	it('is the same field at any height, scaled', () => {
+		const f240 = waveField(3440, 240, 86935);
+		for (const [w, h] of sizes) {
+			const f = waveField(w, h, 86935);
+			const k = h / 240;
+			for (const [x, y] of [
+				[0, 0],
+				[517, 61],
+				[1720, 120],
+				[3001, 233]
+			])
+				expect(f(x * k, y * k)).toBeCloseTo(f240(x, y), 9);
+		}
 	});
 
 	it('is a pure function of the seed', () => {
