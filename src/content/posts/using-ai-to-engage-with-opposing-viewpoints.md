@@ -19,9 +19,7 @@ This is an ongoing challenge for me, but I've found one technique that has been 
 
 Here's the prompt I used recently when I found I was having trouble watching an interview with a software developer who is critical of the use of AI tools in programming:
 
-```
-Please help me engage with this content. I haven't watched the full video. The interviewee strikes me as someone who doesn't know what he's talking about. I want to examine that feeling, understand where I agree and disagree with him, and what evidence he may have that I should update on.
-```
+> Please help me engage with this content. I haven't watched the full video. The interviewee strikes me as someone who doesn't know what he's talking about. I want to examine that feeling, understand where I agree and disagree with him, and what evidence he may have that I should update on.
 
 Through the conversation that followed I was able to understand his position better, where I disagreed with him and where we might agree, and where he was more thoughtful and had more evidence than I would have guessed. It turned a stressful incident in which my reflex was to avoid into a moment in which I was able to productively engage with a position other than my own.
 
