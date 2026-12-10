@@ -73,7 +73,7 @@ name="description">` and, after the name, every link preview's `og:site_name`.
 
 ```text
 src/
-├── app.css                     # Tailwind entry point
+├── app.css                     # Tailwind entry point, plus the Band title cutout
 ├── layouts/
 │   ├── Layout.astro            # <head>, column, footer links, global styles
 │   ├── Subscribe.astro         # newsletter form + Turnstile, on /writing and its posts

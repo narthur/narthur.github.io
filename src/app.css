@@ -1,3 +1,17 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+/* The heading sits in a hole cut out of the Band: a flat rectangle of page background, hard
+   edged, so the field reads as stopping at a clean boundary rather than fading out behind the
+   text. Pure CSS, so it tracks the real text box at any width — which a knock-out baked into a
+   pre-rendered image could not. Global so /band-options cuts the same hole as a post does.
+   `z-10` on the heading puts it in its own stacking context, so `z-index: -1` here lands above
+   the canvas (`z-0`) rather than behind the page. */
+[data-band-text].z-10::before {
+	content: '';
+	position: absolute;
+	inset: -1.25rem -1.5rem -1.5rem;
+	z-index: -1;
+	background: theme('colors.bg');
+}
