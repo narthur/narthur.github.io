@@ -24,6 +24,13 @@ Don't infer the flag from git history. Claude's commits carry a
 import commit and the SvelteKit-to-Astro conversion rewrote every page file, so
 both blame and the trailers credit AI for words it did not write.
 
+## Post titles are Nathan's
+
+When adding a post from a vault draft, take `title:` only from a title Nathan
+wrote: a `title:` line in the draft, or his answer when asked. Never derive it
+from the draft's filename. Seeds in `Newsletter/Raw/` are often named by Claude,
+and a copied filename ships as an AI-written title.
+
 ## Pages currently flagged
 
 `/work` (work.yaml descriptions, activity-chart caption), `/audioverse`,
