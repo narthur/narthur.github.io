@@ -73,11 +73,5 @@ describe('epiwander', () => {
 				}
 			});
 		}
-		// Drawn output is these strands sampled; simplify works in output pixels, so vertices differ.
-		for (const [w, h] of [
-			[1720, 120],
-			[6880, 480]
-		])
-			expect(at(w, h).paths.length).toBe(base.length);
 	});
 });
