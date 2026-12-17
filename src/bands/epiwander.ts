@@ -82,21 +82,19 @@ export function strands(
 	});
 }
 
-function epicycleWith(drift: Drift): VectorSketch {
-	return ({ width: W, height: H, seed, accent }) => {
-		const Wu = W / (H / 240);
-		const paths = strands(W, H, seed, drift).map((f, i) => {
-			const pts: Point[] = [];
-			for (let t = -160; t <= Wu + 160; t += STEP) pts.push(f(t));
-			return {
-				d: toPathData(simplify(pts, 0.5)),
-				stroke: accent,
-				opacity: [0.6, 0.95, 0.75][i % 3]
-			};
-		});
-		return { width: W, height: H, background: BACKGROUND, strokeWidth: STROKE_WIDTH, paths };
-	};
-}
-
 /** Everything drifts at once: timing, size and the line the strand follows. */
-export const geometry = epicycleWith({ PHASE: [7, 16], RADIUS: [0.45, 0.7], CENTRE: 26 });
+export const DRIFT: Drift = { PHASE: [7, 16], RADIUS: [0.45, 0.7], CENTRE: 26 };
+
+export const geometry: VectorSketch = ({ width: W, height: H, seed, accent }) => {
+	const Wu = W / (H / 240);
+	const paths = strands(W, H, seed, DRIFT).map((f, i) => {
+		const pts: Point[] = [];
+		for (let t = -160; t <= Wu + 160; t += STEP) pts.push(f(t));
+		return {
+			d: toPathData(simplify(pts, 0.5)),
+			stroke: accent,
+			opacity: [0.6, 0.95, 0.75][i % 3]
+		};
+	});
+	return { width: W, height: H, background: BACKGROUND, strokeWidth: STROKE_WIDTH, paths };
+};
