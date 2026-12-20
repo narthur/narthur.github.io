@@ -6,7 +6,9 @@ band: { sketch: 'epiwander', seed: 33644 }
 
 [My code review skill](https://www.nathanarthur.com/writing/using-ai-for-recursive-code-review) is fantastic. I use it all the time. But it hasn't always been without its problems.
 
-One of the big strengths of LLMs is that they are non-deterministic. Ask it the same question multiple times and you'll get somewhat different responses. When a problem doesn't have one obviously correct answer, this is a good thing. It means we can run a prompt multiple times to explore a solution space.
+~~One of the big strengths of LLMs is that they are non-deterministic.~~ Ask it the same question multiple times and you'll get somewhat different responses. When a problem doesn't have one obviously correct answer, this is a good thing. It means we can run a prompt multiple times to explore a solution space.
+
+<!-- TODO(Nathan): your correction goes here. -->
 
 A consequence of this is that it can be hard to verify that an LLM-powered workflow is working reliably well. Or, if you're using it frequently enough, it may be all too clear that it isn't.
 
