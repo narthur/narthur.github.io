@@ -70,8 +70,8 @@
    --accent so they follow the theme. Corners stay square, per the no-rounded-corners rule. The
    bold lead-in ("**Correction:**") is lifted onto its own line as a small mono label, matching the
    site's section labels, so the source text stays unchanged. A correction must open with that
-   bold lead-in: the first bold in its first block is styled as the label, even if text precedes
-   it. */
+   bold lead-in, because the label rule targets a <strong> that is the first element child of the
+   correction's first block. */
 .post .correction {
 	border: 1px solid color-mix(in srgb, var(--accent) 45%, transparent);
 	background: color-mix(in srgb, var(--accent) 7%, transparent);
