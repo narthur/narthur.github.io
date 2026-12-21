@@ -15,11 +15,11 @@ output: demo.webm
 url: http://localhost:3000
 cursor: true
 scenes:
-- name: Open settings
-  do:
-  - click: "a[href='/settings']"
-  - wait_for: "text=Settings"
-  - pause: 1
+  - name: Open settings
+    do:
+      - click: "a[href='/settings']"
+      - wait_for: 'text=Settings'
+      - pause: 1
 ```
 
 Then run it:
