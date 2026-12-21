@@ -63,16 +63,29 @@
 .post blockquote > * + * {
 	margin-top: 1.25em;
 }
-/* An author's correction to a published post, written in Markdown as
-   <aside class="correction"> with blank lines around the paragraph so it still parses.
-   It sits beside blockquote but must not read as a quote: the rule is accent, not a
-   hairline, and the text stays ink. No tint or box, per the typographic design rules. */
+/* An author's correction to a published post: an element with class "correction" wrapping
+   Markdown, with blank lines inside the tags so the Markdown still parses. A left bar alone read
+   as a blockquote, so this is the one framed block in prose: a border on all four sides and an
+   accent tint, both mixed from --accent so they follow the theme. Corners stay square, per the
+   no-rounded-corners rule. The bold lead-in ("**Correction:**") is lifted onto its own line as a
+   small mono label, matching the site's section labels, so the source text stays unchanged. */
 .post .correction {
-	border-left: 2px solid var(--accent);
-	padding-left: 1em;
+	border: 1px solid color-mix(in srgb, var(--accent) 45%, transparent);
+	background: color-mix(in srgb, var(--accent) 7%, transparent);
+	padding: 1em 1.25em;
 }
 .post .correction > * + * {
 	margin-top: 1.25em;
+}
+.post .correction > :first-child > strong:first-child {
+	display: block;
+	margin-bottom: 0.5em;
+	font-family: theme('fontFamily.mono');
+	font-size: 0.75rem;
+	font-weight: 400;
+	letter-spacing: 0.1em;
+	text-transform: uppercase;
+	color: var(--accent);
 }
 .post code {
 	font-family: theme('fontFamily.mono');
