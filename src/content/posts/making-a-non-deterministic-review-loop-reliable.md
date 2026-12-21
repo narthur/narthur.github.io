@@ -6,7 +6,13 @@ band: { sketch: 'epiwander', seed: 33644 }
 
 [My code review skill](https://www.nathanarthur.com/writing/using-ai-for-recursive-code-review) is fantastic. I use it all the time. But it hasn't always been without its problems.
 
-One of the big strengths of LLMs is that they are non-deterministic. Ask it the same question multiple times and you'll get somewhat different responses. When a problem doesn't have one obviously correct answer, this is a good thing. It means we can run a prompt multiple times to explore a solution space.
+~~One of the big strengths of LLMs is that they are non-deterministic.~~ Ask it the same question multiple times and you'll get somewhat different responses. When a problem doesn't have one obviously correct answer, this is a good thing. It means we can run a prompt multiple times to explore a solution space.
+
+<aside class="correction">
+
+**Correction:** As apulsifer points out in the comments, LLMs are actually deterministic. They are at base purely mathematical models. Give the raw model the same input twice in a row, and you'll get the exact same output. AI providers intentionally inject randomness to give them the non-determinism we experience as users. For the purposes of this post, it doesn't matter either way. The nature of LLMs means they are unpredictable between instances of the same task (in this case, reviewing different PRs) so workflows need to be set up in a way that manages this unpredictability.
+
+</aside>
 
 A consequence of this is that it can be hard to verify that an LLM-powered workflow is working reliably well. Or, if you're using it frequently enough, it may be all too clear that it isn't.
 
