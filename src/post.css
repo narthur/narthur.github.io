@@ -63,6 +63,17 @@
 .post blockquote > * + * {
 	margin-top: 1.25em;
 }
+/* An author's correction to a published post, written in Markdown as
+   <aside class="correction"> with blank lines around the paragraph so it still parses.
+   It sits beside blockquote but must not read as a quote: the rule is accent, not a
+   hairline, and the text stays ink. No tint or box, per the typographic design rules. */
+.post .correction {
+	border-left: 2px solid var(--accent);
+	padding-left: 1em;
+}
+.post .correction > * + * {
+	margin-top: 1.25em;
+}
 .post code {
 	font-family: theme('fontFamily.mono');
 	font-size: 0.875em;
