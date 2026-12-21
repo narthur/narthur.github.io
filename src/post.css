@@ -65,10 +65,12 @@
 }
 /* An author's correction to a published post: an element with class "correction" wrapping
    Markdown, with blank lines inside the tags so the Markdown still parses. A left bar alone read
-   as a blockquote, so this is the one framed block in prose: a border on all four sides and an
-   accent tint, both mixed from --accent so they follow the theme. Corners stay square, per the
-   no-rounded-corners rule. The bold lead-in ("**Correction:**") is lifted onto its own line as a
-   small mono label, matching the site's section labels, so the source text stays unchanged. */
+   as a blockquote, so unlike the rule-coloured hairline frames on pre and figure images, this one
+   is framed in accent with a tint: a border on all four sides and a background, both mixed from
+   --accent so they follow the theme. Corners stay square, per the no-rounded-corners rule. The
+   bold lead-in ("**Correction:**") is lifted onto its own line as a small mono label, matching the
+   site's section labels, so the source text stays unchanged. A correction must open with that
+   bold lead-in: any bold at the start of its first block is styled as the label. */
 .post .correction {
 	border: 1px solid color-mix(in srgb, var(--accent) 45%, transparent);
 	background: color-mix(in srgb, var(--accent) 7%, transparent);
