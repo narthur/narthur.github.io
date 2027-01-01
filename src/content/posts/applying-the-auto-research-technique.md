@@ -1,6 +1,7 @@
 ---
 title: 'Applying the Auto Research Technique'
 date: 2027-01-01T16:00:00.000Z
+band: { sketch: 'ledger', seed: 9241 }
 ---
 
 The term _auto research_ refers to using an AI agent to optimize a metric by running a series of experiments in a loop. It was popularized by Andrej Karpathy and his [autoresearch](https://github.com/karpathy/autoresearch) GitHub project.

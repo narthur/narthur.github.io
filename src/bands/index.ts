@@ -9,6 +9,7 @@ import { geometry as grain } from './grain.ts';
 import { geometry as harvest } from './harvest.ts';
 import { geometry as hopfield } from './hopfield.ts';
 import { geometry as interference } from './interference.ts';
+import { geometry as ledger } from './ledger.ts';
 import { geometry as rings } from './rings.ts';
 import { geometry as subdivide } from './subdivide.ts';
 import kuramoto from './kuramoto.ts';
@@ -41,6 +42,7 @@ export const vectors: Record<string, VectorSketch> = {
 	harvest,
 	hopfield,
 	interference,
+	ledger,
 	rings,
 	subdivide
 };
