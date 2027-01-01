@@ -41,7 +41,10 @@ describe('ledger', () => {
 		]) {
 			const got = nums(w, h);
 			expect(got.map((p) => p.length)).toEqual(at240.map((p) => p.length));
-			got.forEach((p, i) => p.forEach((v, j) => expect(v).toBeCloseTo((at240[i][j] * h) / 240, 0)));
+			// Both renders round to 0.1, so scaling the 240 value by h/240 drifts by at most 0.15.
+			got.forEach((p, i) =>
+				p.forEach((v, j) => expect(Math.abs(v - (at240[i][j] * h) / 240)).toBeLessThanOrEqual(0.15))
+			);
 		}
 	});
 
