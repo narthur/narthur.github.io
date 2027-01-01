@@ -16,10 +16,11 @@ import { rng, toPathData, type Point } from './vector.ts';
  * mark crossing the seam.
  */
 export const PARAMS = {
-	CELL: 8, // column and row pitch, in Band units at the 240-high render
+	CELL: 8, // row pitch, and the target column pitch (columns stretch to tile), in Band units at 240 high
 	PATIENCE: 6,
-	START: 0.7, // chance the first experiment is kept
-	DECAY: 9 // experiments for that chance to fall by a factor of e
+	START: 0.7, // chance the first experiment is kept, on top of FLOOR
+	DECAY: 9, // mean experiments for START's share to fall by a factor of e; each run scales it 0.5x-1.5x
+	FLOOR: 0.03 // keep chance that never decays
 };
 
 const STROKE_WIDTH = 1.6;
@@ -41,7 +42,7 @@ export const geometry: VectorSketch = ({ width: W, height: H, seed, accent }) =>
 		for (let n = 0; n < rows && misses < PARAMS.PATIENCE; n++) {
 			const y = (n + 0.5) * PARAMS.CELL;
 			const h = PARAMS.CELL * 0.36;
-			if (rnd() < PARAMS.START * Math.exp(-n / decay) + 0.03) {
+			if (rnd() < PARAMS.START * Math.exp(-n / decay) + PARAMS.FLOOR) {
 				kept.push([
 					[x, y - h],
 					[x, y + h]

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { geometry } from './ledger';
+import { geometry, PARAMS } from './ledger';
 
 const draw = (width: number, height: number, seed = 9241) =>
 	geometry({ width, height, seed, accent: '#8ded51' });
@@ -31,10 +31,48 @@ describe('ledger', () => {
 		expect(g(3)).not.toBe(g(4));
 	});
 
-	it('draws the same marks at any height', () => {
-		const marks = (w: number, h: number) => draw(w, h).paths.map((p) => p.d.split('M').length);
-		const at240 = marks(3440, 240);
-		expect(marks(1720, 120)).toEqual(at240);
-		expect(marks(6880, 480)).toEqual(at240);
+	it('draws the same marks at any height, scaled', () => {
+		const nums = (w: number, h: number) =>
+			draw(w, h).paths.map((p) => [...p.d.matchAll(/[\d.]+/g)].map((m) => Number(m[0])));
+		const at240 = nums(3440, 240);
+		for (const [w, h] of [
+			[1720, 120],
+			[6880, 480]
+		]) {
+			const got = nums(w, h);
+			expect(got.map((p) => p.length)).toEqual(at240.map((p) => p.length));
+			got.forEach((p, i) => p.forEach((v, j) => expect(v).toBeCloseTo((at240[i][j] * h) / 240, 0)));
+		}
+	});
+
+	it('stops a run after PATIENCE misses, with kept changes thinning down the column', () => {
+		const { CELL, PATIENCE } = PARAMS;
+		const rows = Math.floor(240 / CELL);
+		// Per column (keyed by x), the row of each mark and whether it was kept.
+		const cols = new Map<string, { row: number; kept: boolean }[]>();
+		draw(3440, 240).paths.forEach((p, i) => {
+			for (const m of p.d.matchAll(/M([\d.]+) ([\d.]+)L[\d.]+ ([\d.]+)/g)) {
+				const row = Math.floor((Number(m[2]) + Number(m[3])) / 2 / CELL);
+				const marks = cols.get(m[1]) ?? [];
+				marks.push({ row, kept: i === 1 });
+				cols.set(m[1], marks);
+			}
+		});
+		let early = 0;
+		let late = 0;
+		let stopped = 0;
+		for (const marks of cols.values()) {
+			marks.sort((a, b) => a.row - b.row);
+			expect(marks.map((m) => m.row)).toEqual(marks.map((_, n) => n));
+			if (marks.length < rows) {
+				stopped++;
+				expect(marks.slice(-PATIENCE).every((m) => !m.kept)).toBe(true);
+				expect(marks.at(-PATIENCE - 1)?.kept ?? true).toBe(true);
+			}
+			early += marks.filter((m) => m.kept && m.row < rows / 3).length;
+			late += marks.filter((m) => m.kept && m.row >= (2 * rows) / 3).length;
+		}
+		expect(stopped).toBeGreaterThan(cols.size / 2);
+		expect(early).toBeGreaterThan(late * 3);
 	});
 });
